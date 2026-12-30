@@ -37,3 +37,60 @@ here registered as ``default``::
 Do not add this repository to ``OVERLAYS`` in ``/etc/make.conf``. A port in an
 overlay takes precedence over the official one, so an outdated copy would be
 used for regular builds.
+
+Submitting a change
+-------------------
+
+1. Create a branch from ``master``, change the port and commit it. Use a
+   subject such as ``category/portname: Update to 1.2.3``.
+2. Test the change, in the port directory::
+
+       portlint -AC
+       make test
+       make clean
+
+   ``make test`` is useful only if the port defines tests. ``testport`` does
+   not run them.
+3. Run ``poudriere testport`` as described above. Add ``-b latest`` to fetch
+   official packages for the dependencies. Dependencies that were updated
+   recently are still built locally, which can take a long time for ports with
+   many dependencies.
+4. Create the patch. It applies to the official tree, because the paths are
+   the same::
+
+       git format-patch -1 -o ~ branch-name
+
+5. Submit it to https://bugs.freebsd.org and push the branch.
+6. Once it is committed, sync ``master`` and delete the branch.
+
+A change that does not affect the build, such as deprecating a port, does not
+need ``testport``. Say so in the report.
+
+Bugzilla fields
+~~~~~~~~~~~~~~~
+
+- Product: Ports & Packages
+- Component: Individual Port(s)
+- Summary: the subject of the commit
+- Description: say that you are the maintainer, what changes and why, and how
+  it was tested
+- Attachment description (required): the subject of the commit
+- Attachment type: patch
+- ``maintainer-approval`` flag of the attachment: ``+``
+
+Approving a change from someone else
+------------------------------------
+
+1. Apply the attachment to a branch and test it, including the ports that
+   depend on it.
+2. Set ``maintainer-approval`` of the attachment to ``+``.
+3. Set ``maintainer-feedback`` of the report to ``+`` if it was requested, and
+   comment on what was tested.
+
+Deprecating a port
+------------------
+
+Set ``DEPRECATED`` to the reason and ``EXPIRATION_DATE`` to the planned removal
+date, then submit the change as usual. There is no fixed notice period. The
+Porter's Handbook mentions one month for security issues and two months for
+build issues. The port is removed by a committer after that date.
