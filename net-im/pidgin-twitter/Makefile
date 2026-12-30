@@ -8,6 +8,9 @@ MAINTAINER=	jun-g@daemonfreaks.com
 COMMENT=	Pidgin plugin to help twitting via pidgin
 WWW=		http://honeyplanet.jp/pidgin-twitter/
 
+DEPRECATED=	Uses Twitter API v1, which was shut down in 2013
+EXPIRATION_DATE=	2027-02-28
+
 BUILD_DEPENDS=	pidgin:net-im/pidgin
 RUN_DEPENDS=	pidgin:net-im/pidgin
 
