@@ -63,8 +63,8 @@ Submitting a change
 5. Submit it to https://bugs.freebsd.org and push the branch.
 6. Once it is committed, sync ``master`` and delete the branch.
 
-A change that does not affect the build, such as deprecating a port, does not
-need ``testport``. Say so in the report.
+Bump ``PORTREVISION`` if the change alters the package but not the version.
+Otherwise users of the installed package do not get the update.
 
 Bugzilla fields
 ~~~~~~~~~~~~~~~
@@ -91,6 +91,9 @@ Deprecating a port
 ------------------
 
 Set ``DEPRECATED`` to the reason and ``EXPIRATION_DATE`` to the planned removal
-date, then submit the change as usual. There is no fixed notice period. The
+date, and bump ``PORTREVISION``. The message is part of the package, so users see
+it only when they install or upgrade the port. Then submit the change as usual.
+
+There is no fixed notice period. The
 Porter's Handbook mentions one month for security issues and two months for
 build issues. The port is removed by a committer after that date.
